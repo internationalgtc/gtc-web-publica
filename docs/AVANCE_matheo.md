@@ -41,3 +41,8 @@ Dos líneas al cerrar cada sesión: hecho y verificado, siguiente paso exacto, d
 
 - **Hecho y verificado.** Chequeo de SEO tras el aviso de Daniel: en Google España salimos 9.º con «global talent», 1.º con «Global Talent Connections» y 27.º con «asistente virtual para empresas»; `/servicios` y `/contacto` no están indexadas. PR técnico sin cambios de texto visible: 301 de la portada sin `www`, fuera la etiqueta de idioma inglés (no hay URL en inglés), etiquetas og:/twitter: sin duplicar en el HTML prerenderizado (las de `index.html` se quedan: las usan `spa.html` y los artículos de Leax), caché larga en `/assets`, logo propio en los datos estructurados y datos de artículo en los 2 artículos propios. Build con prerender revisado ruta por ruta; vocabulario OK.
 - **Siguiente paso.** Publicar con `npm run deploy:prod` y comprobar con `curl -I https://globaltalent-connections.com/` que la portada sin `www` responde 308 (no se puede probar en una vista previa). Pendiente con Antonio: páginas por área de servicio gestionado y el catálogo de los datos estructurados, que hoy nombra perfiles. Pendiente con Ariel: acceso a Search Console para la cuenta de Matheo.
+
+## 2026-12-04
+
+- **Hecho y verificado.** El tramo «1.300 – 2.000 €» del formulario mandaba `budget_min` 1200 a Nexus y ahora manda 1300, igual que `/solicitar-asistente` de Nexus (#4432). Mergeado (#117) y publicado con `npm run deploy:prod` desde `origin/main` (bbc24ef, «✅ publicado»); el chunk `FormularioLead` en vivo ya trae 1300 y la opción se ve en `/contacto`. No mandé el formulario para no crear un lead real.
+- **Siguiente paso.** Confirmar con el próximo lead que entre por ese tramo que en Nexus llega con 1.300. Sin cambios de código abiertos en la web.

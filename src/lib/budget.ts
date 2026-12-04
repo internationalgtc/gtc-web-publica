@@ -4,7 +4,7 @@
 // para que la gestora la vea en la ficha y en el aviso de Slack.
 export const BUDGET_MIN: Record<string, string> = {
   menos_1200: '0',
-  '1200_2000': '1200',
+  '1200_2000': '1300',
   mas_2000: '2000',
 }
 

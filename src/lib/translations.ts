@@ -413,7 +413,7 @@ const T: Record<string, Record<string, string>> = {
   nos_v1_d: { es: 'Contratos claros, confidencialidad firmada y operación auditada. Sabes exactamente qué servicio estás activando y cómo funciona.', en: 'Clear contracts, signed confidentiality and audited operations. You know exactly what service you\'re activating and how it works.' },
   nos_v2_t: { es: 'Resultados Medibles', en: 'Measurable Results' },
   nos_v2_d: { es: 'Métricas de productividad visibles desde el día uno. Reportes semanales y seguimiento continuo del rendimiento.', en: 'Visible productivity metrics from day one. Weekly reports and continuous performance tracking.' },
-  nos_v3_t: { es: 'Continuidad Garantizada', en: 'Guaranteed Continuity' },
+  nos_v3_t: { es: 'Continuidad del servicio', en: 'Service continuity' },
   nos_v3_d: { es: 'Si algo cambia, reorganizamos el servicio sin coste para que siga funcionando.', en: 'If something changes, we reorganize the service at no cost so it keeps running.' },
   nos_presencia_d: { es: 'Operamos desde España con entidad legal en Miami para el mercado norteamericano. Talento de toda Latinoamérica.', en: 'We operate from Spain with a legal entity in Miami for the North American market. Talent from across Latin America.' },
   nos_espana: { es: 'España', en: 'Spain' },
@@ -513,7 +513,7 @@ const T: Record<string, Record<string, string>> = {
   calc_inc_1_d: { es: 'Una sola factura mensual por el servicio, sin gestiones adicionales para tu empresa.', en: 'A single monthly invoice for the service, with no extra admin for your company.' },
   calc_inc_2: { es: 'Seguimiento de Calidad', en: 'Quality follow-up' },
   calc_inc_2_d: { es: 'Un equipo acompaña el desempeño, los reportes y cualquier incidencia.', en: 'A team supports performance, reporting and any incident.' },
-  calc_inc_3: { es: 'Reemplazo garantizado', en: 'Guaranteed replacement' },
+  calc_inc_3: { es: 'Reemplazo sin coste añadido', en: 'Replacement at no extra cost' },
   calc_inc_3_d: { es: 'Si algo no responde a lo acordado, lo ajustamos y lo ves en el informe siguiente. Sin permanencia.', en: 'If something falls short of what was agreed, we adjust it and you see it in the next report. No lock-in.' },
 
   // --- Formulario único de empresas (8-sep-2026) ---

@@ -53,7 +53,7 @@ const LOCAL_BUSINESS_SCHEMA = {
   image: `${BASE_URL}/og-gtc.png?v=2`,
   // Las cifras salen de src/data/cifras.ts, igual que en la home.
   description:
-    `Servicio de soporte remoto gestionado para empresas españolas, con ${CIFRAS.profesionales.enFrase.es} trabajando en ${CIFRAS.empresas.enFrase.es}. Una factura mensual, calidad y continuidad garantizadas.`,
+    `Servicio de soporte remoto gestionado para empresas españolas, con ${CIFRAS.profesionales.enFrase.es} trabajando en ${CIFRAS.empresas.enFrase.es}. Una factura mensual y un servicio medido y con seguimiento.`,
   telephone: TELEFONO_E164,
   email: 'info@globaltalent-connections.com',
   priceRange: '€€',

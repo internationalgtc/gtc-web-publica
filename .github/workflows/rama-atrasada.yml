@@ -3,6 +3,8 @@
 # queda más de 10 commits por detrás de `main`, este check sale en rojo para
 # que se sincronice (lo que entra en main se trae a candidatos a mano, porque
 # un merge directo da 29 conflictos: medido el 16-oct-2026).
+# Está en las dos ramas: el `schedule` solo corre desde `main` (la rama por
+# defecto) y el `push` a `candidatos` usa la copia de `candidatos`.
 name: rama-atrasada
 on:
   push:

@@ -3,6 +3,10 @@
 # rehacerse aunque nadie toque el código. Compila con Chromium en el runner y
 # sube el build ya hecho (en Vercel no hay Chromium).
 #
+# Vive en `main` aunque compile `candidatos`: GitHub solo dispara `schedule` (y
+# muestra el botón de `workflow_dispatch`) desde la rama por defecto. Mientras
+# estuvo solo en `candidatos` (16 al 20-oct) no corrió nunca.
+#
 # Secretos del repo: VERCEL_TOKEN (token personal de Vercel con acceso al equipo
 # gtc2), VERCEL_ORG_ID (team_c0lsZMwGAdkKbepBimENtlUl), VERCEL_PROJECT_ID (gtc-empleos).
 name: publicar-portal-diario

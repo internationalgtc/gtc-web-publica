@@ -21,3 +21,28 @@ Dos líneas al cerrar cada sesión: hecho y verificado, siguiente paso exacto, d
 - **Lighthouse 12 móvil al cierre** (dos corridas cada una, máquina sin otra carga): web pública portada 98 y 100, /contacto 99 y 95; portal portada 98 y 87, /empleos 92 y 93, ficha 100 y 100. CLS entre 0 y 0,06. Nota: dos corridas seguidas en la misma máquina pueden diferir 10 puntos por la calibración de CPU de Lighthouse; medir con el equipo sin otra carga.
 - **Decisión que se aparta del spec y por qué.** El spec pedía `font-display: swap` con precarga de las fuentes. Con eso el primer pintado dependía de 180 KB de fuentes y Lighthouse daba 79-89. Las fuentes siguen siendo las dos propias en woff2 y siguen con `swap`, pero se aplican después del primer pintado y no se precargan; el respaldo tiene las mismas métricas, así que no hay salto. En la misma sesión no hay parpadeo entre páginas.
 - **Sigue necesitando de otros.** Web Analytics de Vercel (un clic, dos proyectos), secretos de GitHub para el build diario del portal, Javier para `acepta_privacidad`, Antonio para validar los textos del portal.
+
+## 2026-10-26
+
+- **Hecho y verificado.** #96: foto de Carolina en /nosotros, con el mismo fondo y encuadre que el resto del equipo. #97: título y descripciones para Google de /, /contacto, /servicios y /asistente-virtual con los textos de Antonio (T36, T37, T47, T20, T14; Ariel lo marcó como corrección urgente en la reunión del 26-oct). Publicado con `npm run deploy:prod` y comprobado en vivo. En la planilla esas filas eran «CON LA OPERATIVA» (31-oct) y salieron antes.
+- **Siguiente paso.** #98 (blog, T76/T77) abierto sin publicar hasta que lo pidan. El artículo de Leax «Ahorro con un asistente virtual» queda para la auditoría de Leax. Los videos de clientes no se tocan (T28, decisión 6.4). Los títulos de /servicios y /asistente-virtual no tienen texto en la planilla.
+
+## 2026-10-27
+
+- **Hecho y verificado.** #98 (blog, T76 y T77 de la planilla de Antonio) quedó mergeado el 26 sin querer al cortar el comando; Matheo decidió dejarlo porque suma y hoy se publicó con `npm run deploy:prod` desde `origin/main` (vocabulario OK). Comprobado en vivo en /blog/roi-talento-remoto: ya no dice «cubrimos posiciones» ni «empleados adicionales».
+- **Siguiente paso.** Nada abierto en la web. El mail de primer contacto en HTML para Criterian (pedido de Ariel en la reunión del 27-oct) está con Ariel para revisión; le faltan el link al calendario y la firma.
+
+## 2026-11-06
+
+- **Hecho y verificado.** Web Analytics de Vercel prendido en `mockup-gtc-azul` (plan incluido, sin gasto nuevo) y republicado con `npm run deploy:prod` desde `origin/main` (61d2c37, «✅ publicado»); el script de analítica responde 200. Visitas sin cookies medidas con `form_events` sin el robot que abre home y /contacto cada 15 min desde el 8-sep: unas 2.360 IP distintas en octubre y 2-3 empresas reales por mes.
+- **Siguiente paso.** Ver en una semana los números de Web Analytics contra `form_events`. Falta decidir si se prende también en el proyecto del portal de empleos. Sin cambios de código abiertos en la web.
+
+## 2026-11-19
+
+- **Hecho y verificado.** Chequeo de SEO tras el aviso de Daniel: en Google España salimos 9.º con «global talent», 1.º con «Global Talent Connections» y 27.º con «asistente virtual para empresas»; `/servicios` y `/contacto` no están indexadas. PR técnico sin cambios de texto visible: 301 de la portada sin `www`, fuera la etiqueta de idioma inglés (no hay URL en inglés), etiquetas og:/twitter: sin duplicar en el HTML prerenderizado (las de `index.html` se quedan: las usan `spa.html` y los artículos de Leax), caché larga en `/assets`, logo propio en los datos estructurados y datos de artículo en los 2 artículos propios. Build con prerender revisado ruta por ruta; vocabulario OK.
+- **Siguiente paso.** Publicar con `npm run deploy:prod` y comprobar con `curl -I https://globaltalent-connections.com/` que la portada sin `www` responde 308 (no se puede probar en una vista previa). Pendiente con Antonio: páginas por área de servicio gestionado y el catálogo de los datos estructurados, que hoy nombra perfiles. Pendiente con Ariel: acceso a Search Console para la cuenta de Matheo.
+
+## 2026-12-04
+
+- **Hecho y verificado.** El tramo «1.300 – 2.000 €» del formulario mandaba `budget_min` 1200 a Nexus y ahora manda 1300, igual que `/solicitar-asistente` de Nexus (#4432). Mergeado (#117) y publicado con `npm run deploy:prod` desde `origin/main` (bbc24ef, «✅ publicado»); el chunk `FormularioLead` en vivo ya trae 1300 y la opción se ve en `/contacto`. No mandé el formulario para no crear un lead real.
+- **Siguiente paso.** Confirmar con el próximo lead que entre por ese tramo que en Nexus llega con 1.300. Sin cambios de código abiertos en la web.

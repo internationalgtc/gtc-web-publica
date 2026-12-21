@@ -204,7 +204,7 @@ function Encabezado() {
       <div className="absolute inset-0 ed-hero-velo-v" aria-hidden="true" />
       <div className="absolute inset-0 ed-hero-velo-h" aria-hidden="true" />
 
-      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:pr-[72px] lg:pl-[38%] xl:pl-[44.4%] pt-[106px] sm:pt-[120px] lg:pt-[130px] pb-10 lg:pb-12 flex flex-col lg:min-h-[880px]">
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:pr-[72px] lg:pl-[38%] xl:pl-[44.4%] pt-[94px] sm:pt-[120px] lg:pt-[130px] pb-8 sm:pb-10 lg:pb-12 flex flex-col lg:min-h-[880px]">
         <Reveal delay={0} y={0}>
           <div className="ed-label flex flex-wrap items-center gap-x-7 gap-y-2 pb-3.5 border-b border-navy/15 text-ink-soft">
             <span className="flex items-center gap-[9px]">
@@ -212,32 +212,35 @@ function Encabezado() {
               {t('home_meta_activos')}
             </span>
             <span>{t('home_meta_region')}</span>
-            <span>{t('home_meta_servicio')}</span>
+            {/* En móvil repite lo que ya dice el precio: se omite para que el botón quepa en la primera pantalla. */}
+            <span className="hidden sm:inline">{t('home_meta_servicio')}</span>
           </div>
         </Reveal>
 
         <HeroTitle />
 
         <Reveal delay={0.7} y={26}>
-          <p className="mt-7 lg:mt-9 max-w-[31em] text-[17px] sm:text-[19px] lg:text-[20px] leading-[1.55] text-ink-soft [text-wrap:pretty]">
+          <p className="mt-5 sm:mt-7 lg:mt-9 max-w-[31em] text-[15px] sm:text-[19px] lg:text-[20px] leading-[1.5] sm:leading-[1.55] text-ink-soft [text-wrap:pretty]">
             {t('home_hero_sub')}
           </p>
         </Reveal>
 
         <Reveal delay={0.82} y={26}>
-          <div className="flex flex-col sm:flex-row gap-3.5 mt-8 lg:mt-[34px]">
-            <a className="ed-pill ed-pill-navy" href="#contacto">
-              {t('home_hero_cta_primary')} <ArrowRight className="w-[18px] h-[18px] arrow" aria-hidden="true" />
-            </a>
-            <Link className="ed-pill ed-pill-line" to="/diagnostico-delegar">
-              {t('home_hero_cta_diag')} <ArrowRight className="w-[18px] h-[18px] arrow" aria-hidden="true" />
-            </Link>
+          <div className="mt-5 sm:mt-8 lg:mt-[34px]">
+            <p data-testid="hero-precio" className="ed-label text-ink-soft mb-3.5">{t('hero_precio')}</p>
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-3.5">
+              <a data-testid="hero-cta" className="ed-pill ed-pill-navy" href="#contacto">
+                {t('home_hero_cta_primary')} <ArrowRight className="w-[18px] h-[18px] arrow" aria-hidden="true" />
+              </a>
+              <Link className="ed-pill ed-pill-line" to="/diagnostico-delegar">
+                {t('home_hero_cta_diag')} <ArrowRight className="w-[18px] h-[18px] arrow" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </Reveal>
 
-        <Reveal delay={0.92} y={16} className="mt-10 lg:mt-auto lg:pt-10">
-          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3">
-            <p className="ed-label text-ink-soft">{t('hero_precio')}</p>
+        <Reveal delay={0.92} y={16} className="mt-6 lg:mt-auto lg:pt-10">
+          <div className="flex sm:justify-end">
             <span className="ed-serif-it text-[20px] lg:text-2xl text-navy whitespace-nowrap">{t('home_high_tech')}</span>
           </div>
         </Reveal>

@@ -9,6 +9,7 @@ import { TELEFONO, TEL_LINK, WHATSAPP_LINK } from '@/data/contacto'
 import { trackContacto } from '@/lib/tracking'
 import { RESENAS_GOOGLE, RESUMEN_GOOGLE } from '@/data/resenasGoogle'
 import { CIFRAS } from '@/data/cifras'
+import { CATALOGO_AREAS } from '@/data/catalogoAreas'
 import { t } from '@/lib/translations'
 import { PREGUNTAS_LANDING, esquemaPreguntas } from '@/data/preguntasFrecuentes'
 import logoDark from '@/assets/logos/logo-gtc-negro.png'
@@ -21,14 +22,8 @@ import logoDark from '@/assets/logos/logo-gtc-negro.png'
 // Diseño «A · Revista» (28-sep-2026), lienzo A-anuncio-movil. El escritorio no
 // tiene maqueta propia: usa el mismo lenguaje que la portada (src/pages/Index.tsx).
 
-const AREAS = [
-  ['Administración', 'Operaciones y soporte'],
-  ['Finanzas y contabilidad', 'Control y gestión'],
-  ['Marketing digital', 'Campañas y contenido'],
-  ['Atención al cliente', 'Soporte y seguimiento'],
-  ['Ventas', 'Prospección y seguimiento'],
-  ['Automatización e IA', 'Procesos y tecnología'],
-]
+// Las áreas salen de src/data/catalogoAreas.ts (la misma lista que la home y /servicios).
+const AREAS = CATALOGO_AREAS.map(a => [a.nombre.es, t(`home_area_${a.id}_tag`, 'es')] as const)
 
 // Los mismos pasos que la portada (home_proc_1…4 de translations.ts).
 const PASOS = [1, 2, 3, 4].map(n => [t(`home_proc_${n}_t`, 'es'), t(`home_proc_${n}_d`, 'es')] as const)

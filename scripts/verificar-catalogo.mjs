@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Comprueba que las 11 áreas del catálogo (src/data/catalogoAreas.ts) se llaman
-// igual, con el mismo texto y en el mismo orden, en la home y en /servicios, y que
+// igual, con el mismo texto y en el mismo orden, en la home, /servicios y la landing /asistente-virtual, y que
 // /llms.txt lista las mismas. También que las áreas que la home ya no usa como áreas
 // sueltas (Ventas, Comunicación) no han vuelto.
 //
@@ -39,7 +39,14 @@ const regexNombre = (nombre) =>
 
 const posiciones = (html, nombre) => [...decodificar(html).matchAll(regexNombre(nombre))].map(m => m.index)
 
-const paginas = { 'dist/index.html': leer('index.html'), 'dist/servicios/index.html': leer('servicios/index.html') }
+// De la landing de anuncios solo se mira su sección de áreas: el desplegable de perfiles
+// del formulario (que también nombra áreas) queda para la segunda tanda.
+const landingCompleta = leer('asistente-virtual/index.html')
+const paginas = {
+  'dist/index.html': leer('index.html'),
+  'dist/servicios/index.html': leer('servicios/index.html'),
+  'dist/asistente-virtual/index.html (sección de áreas)': landingCompleta && (landingCompleta.match(/<section id="areas"[\s\S]*?<\/section>/)?.[0] ?? (errores.push('dist/asistente-virtual/index.html: no se encuentra la sección de áreas (<section id="areas">)'), null)),
+}
 const orden = {}
 for (const [nombrePagina, html] of Object.entries(paginas)) {
   if (!html) continue
@@ -51,10 +58,13 @@ for (const [nombrePagina, html] of Object.entries(paginas)) {
   }
   orden[nombrePagina] = primeras.sort((a, b) => a[1] - b[1]).map(x => x[0])
 }
-const [ordenHome, ordenServ] = Object.values(orden)
-if (ordenHome?.length === NOMBRES.length && ordenServ?.length === NOMBRES.length && ordenHome.join('|') !== ordenServ.join('|')) {
-  errores.push(`el orden de las áreas difiere: home = ${ordenHome.join(', ')} · servicios = ${ordenServ.join(', ')}`)
-}
+const [ordenHome, ...otrosOrdenes] = Object.values(orden)
+const nombresPaginas = Object.keys(orden)
+otrosOrdenes.forEach((o, i) => {
+  if (ordenHome?.length === NOMBRES.length && o?.length === NOMBRES.length && ordenHome.join('|') !== o.join('|')) {
+    errores.push(`el orden de las áreas difiere: home = ${ordenHome.join(', ')} · ${nombresPaginas[i + 1]} = ${o.join(', ')}`)
+  }
+})
 
 // Las que la home ya no ofrece como áreas sueltas, y las líneas que las acompañaban.
 // Solo se mira la sección de áreas: el desplegable de perfiles del formulario sigue
@@ -75,6 +85,15 @@ if (home) {
   }
 }
 
+// La landing de anuncios tuvo su propia lista de 6 áreas («Ventas», «Prospección y seguimiento»).
+const landing = paginas['dist/asistente-virtual/index.html (sección de áreas)']
+if (landing) {
+  for (const resto of ['Prospección y seguimiento', 'Finanzas y contabilidad', 'Automatización e IA']) {
+    if (decodificar(landing).includes(resto)) errores.push(`dist/asistente-virtual/index.html: sigue la línea retirada «${resto}» en la sección de áreas`)
+  }
+  if (posiciones(landing, 'Ventas').length > 0) errores.push('dist/asistente-virtual/index.html: «Ventas» sigue como área suelta en la sección de áreas')
+}
+
 // /llms.txt: las mismas áreas, con el mismo nombre.
 const llms = leer('llms.txt')
 if (llms) {
@@ -87,4 +106,4 @@ if (errores.length) {
   console.error(`verificar-catalogo: ${errores.length} fallo(s)\n- ${errores.join('\n- ')}`)
   process.exit(1)
 }
-console.log(`verificar-catalogo: OK. Las ${NOMBRES.length} áreas son iguales en home, /servicios y llms.txt, y no queda Ventas ni Comunicación como áreas sueltas.`)
+console.log(`verificar-catalogo: OK. Las ${NOMBRES.length} áreas son iguales en home, /servicios, la landing /asistente-virtual y llms.txt, y no queda Ventas ni Comunicación como áreas sueltas.`)

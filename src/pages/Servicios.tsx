@@ -4,13 +4,15 @@ import SEO from '@/components/shared/SEO'
 import { Reveal, RevealGroup, RevealItem } from '@/components/shared/EditorialReveal'
 import { Img3D, SecHead, SecTag, TituloEntrada, Wrap, ultimaPalabra } from '@/components/shared/EditorialPiezas'
 import { useT } from '@/hooks/useT'
+import { CATALOGO_AREAS } from '@/data/catalogoAreas'
+import { CIFRAS } from '@/data/cifras'
 
 /* Servicios — rediseño «A · Revista» (28-sep-2026), lienzo A-servicios.
-   Los 11 perfiles y sus descripciones son los de siempre (translations.ts). */
+   Los nombres de las áreas salen del catálogo único (src/data/catalogoAreas.ts). */
 
-const PERFILES = ['admin', 'marketing', 'finanzas', 'dev', 'diseno', 'atencion', 'ia', 'arq', 'ecommerce', 'gestion', 'tecnico'].map(k => ({
-  titleKey: `serv_${k}`,
-  descKey: `serv_${k}_desc`,
+const PERFILES = CATALOGO_AREAS.map(a => ({
+  titleKey: `serv_${a.id}`,
+  descKey: `serv_${a.id}_desc`,
 }))
 /** La fila que va en navy (Atención al Cliente), como en el diseño. */
 const PERFIL_DESTACADO = 5
@@ -190,8 +192,8 @@ export default function ServiciosPage() {
   return (
     <div className="bg-cream text-ink">
       <SEO
-        title="Servicio de soporte remoto en 11 áreas"
-        description="Servicio de soporte remoto gestionado en 11 áreas: administración, marketing, finanzas, ventas, diseño, desarrollo y más. Desde 1.300 €/mes por servicio."
+        title={`Servicio de soporte remoto en ${CIFRAS.areas} áreas`}
+        description={`Servicio de soporte remoto gestionado en ${CIFRAS.areas} áreas, de administrativo y marketing digital a automatización e IA. Desde 1.300 €/mes por servicio.`}
         path="/servicios"
         keywords="servicio de soporte remoto, soporte remoto de marketing, soporte administrativo remoto, SDR remoto, diseño gráfico remoto, desarrollo web remoto, atención al cliente remota, RRHH remoto, servicios gestionados para empresas"
         breadcrumbs={[{ name: 'Servicios', url: '/servicios' }]}

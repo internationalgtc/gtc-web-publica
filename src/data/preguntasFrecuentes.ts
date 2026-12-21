@@ -1,4 +1,5 @@
 import { CIFRAS } from './cifras'
+import { nombresAreas } from './catalogoAreas'
 
 /**
  * Preguntas frecuentes — fuente única para la home, /asistente-virtual y los
@@ -60,8 +61,8 @@ const ORIGEN: Pregunta = {
 const PERFILES: Pregunta = {
   pregunta: { es: '¿Qué puedo delegar?', en: 'What can I delegate?' },
   respuesta: {
-    es: `Servicios en ${CIFRAS.areas} áreas: administración, marketing digital, finanzas y contabilidad, ventas, diseño, automatización e IA, atención al cliente, desarrollo web, comunicación, e-commerce y arquitectura.`,
-    en: `Services in ${CIFRAS.areas} areas: administration, digital marketing, finance and accounting, sales, design, automation and AI, customer support, web development, communications, e-commerce and architecture.`,
+    es: `Servicios en ${CIFRAS.areas} áreas: ${nombresAreas('es').join(', ')}.`,
+    en: `Services in ${CIFRAS.areas} areas: ${nombresAreas('en').join(', ')}.`,
   },
 }
 

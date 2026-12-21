@@ -11,6 +11,7 @@
     "verificar:vocabulario": "node scripts/verificar-vocabulario.mjs",
     "verificar:diagnostico": "node --experimental-strip-types --no-warnings scripts/verificar-diagnostico.mjs",
     "verificar:presupuesto": "node --experimental-strip-types --no-warnings scripts/verificar-presupuesto.mjs",
+    "verificar:catalogo": "node scripts/verificar-catalogo.mjs",
     "test": "node scripts/verificar-vocabulario.mjs && node --experimental-strip-types --no-warnings scripts/verificar-diagnostico.mjs && node --experimental-strip-types --no-warnings scripts/verificar-presupuesto.mjs"
   },
   "repository": {

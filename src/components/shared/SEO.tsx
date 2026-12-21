@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { CIFRAS } from '@/data/cifras'
+import { CATALOGO_AREAS } from '@/data/catalogoAreas'
 import { TELEFONO_E164 } from '@/data/contacto'
 
 interface SEOProps {
@@ -31,7 +32,7 @@ const ORGANIZATION_SCHEMA = {
   url: BASE_URL,
   logo: `${BASE_URL}/logo-gtc.png`,
   description:
-    'Servicios de soporte para empresas en 11 áreas, con un equipo de profesionales en Latinoamérica coordinado por Global Talent Connections. Tú defines el resultado; nosotros organizamos el trabajo.',
+    `Servicios de soporte para empresas en ${CIFRAS.areas} áreas, con un equipo de profesionales en Latinoamérica coordinado por Global Talent Connections. Tú defines el resultado; nosotros organizamos el trabajo.`,
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
@@ -88,13 +89,8 @@ const LOCAL_BUSINESS_SCHEMA = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Servicio de soporte remoto gestionado',
-    itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Soporte remoto administrativo' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Soporte remoto de marketing digital' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Soporte remoto de ventas' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Soporte remoto financiero' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Soporte remoto de atención al cliente' } },
-    ],
+    // Las mismas áreas, con los mismos nombres, que la home y /servicios.
+    itemListElement: CATALOGO_AREAS.map(a => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: a.nombre.es } })),
   },
   sameAs: [
     'https://www.linkedin.com/company/global-talent-connections-gtc',

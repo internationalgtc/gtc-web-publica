@@ -6,6 +6,8 @@
 // Regla: aquí solo entra lo que ya está visible en alguna página.
 import T from '../src/lib/translations'
 import { queEsGtc } from '../src/data/queEsGtc'
+import { CIFRAS } from '../src/data/cifras'
+import { CATALOGO_AREAS } from '../src/data/catalogoAreas'
 
 const BASE = 'https://www.globaltalent-connections.com'
 
@@ -24,11 +26,15 @@ export function generarLlmsTxt(): string {
 
 ${datos.map(d => `- ${d}`).join('\n')}
 
+## Áreas
+
+${CATALOGO_AREAS.map(a => `- ${a.nombre.es}: ${es(`serv_${a.id}_desc`)}`).join('\n')}
+
 ## Páginas
 
 - [Qué es GTC](${BASE}/que-es-gtc): esta misma definición.
 - [Inicio](${BASE}/): qué hacemos, cómo es el proceso, el equipo y preguntas frecuentes.
-- [Servicios](${BASE}/servicios): las áreas profesionales.
+- [Servicios](${BASE}/servicios): las ${CIFRAS.areas} áreas profesionales.
 - [Servicio de soporte remoto](${BASE}/asistente-virtual): precio, qué incluye y preguntas frecuentes.
 - [Nosotros](${BASE}/nosotros): equipo y sedes.
 - [¿Qué deberías delegar?](${BASE}/diagnostico-delegar): ${es('diag_seo_desc')}

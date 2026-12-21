@@ -1,4 +1,5 @@
 import { CIFRAS } from './cifras'
+import { nombresAreas } from './catalogoAreas'
 
 /**
  * «Qué es GTC» en pocas frases — la misma definición para la página
@@ -10,15 +11,15 @@ import { CIFRAS } from './cifras'
 type Traductor = (key: string) => string
 
 export function queEsGtc(t: Traductor, lang: 'es' | 'en') {
-  const areas = [1, 2, 3, 4, 5, 6].map(n => t(`home_area_${n}`)).join(', ')
+  const areas = nombresAreas(lang).join(', ')
   const cifras =
     lang === 'es'
       ? `${CIFRAS.profesionales.texto.es} trabajan en ${CIFRAS.empresas.enFrase.es}.`
       : `${CIFRAS.profesionales.texto.en} work for ${CIFRAS.empresas.enFrase.en}.`
   const areasFrase =
     lang === 'es'
-      ? `${CIFRAS.areas} áreas profesionales: ${areas}. ${t('home_areas_note')}`
-      : `${CIFRAS.areas} professional areas: ${areas}. ${t('home_areas_note')}`
+      ? `${CIFRAS.areas} áreas profesionales: ${areas}.`
+      : `${CIFRAS.areas} professional areas: ${areas}.`
 
   return {
     definicion: `Global Talent Connections (GTC). ${t('home_hero_sub')}`,

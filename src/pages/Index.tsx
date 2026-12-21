@@ -8,6 +8,7 @@ import { direccion, filasOperativo, type TeamMember } from '@/data/equipo'
 import SEO from '@/components/shared/SEO'
 import { Reveal, RevealGroup, RevealItem, EASE } from '@/components/shared/EditorialReveal'
 import { CIFRAS } from '@/data/cifras'
+import { CATALOGO_AREAS } from '@/data/catalogoAreas'
 import { CLIENTES } from '@/data/clientes'
 import { PREGUNTAS_HOME, esquemaPreguntas } from '@/data/preguntasFrecuentes'
 import { FormularioLead } from '@/components/shared/FormularioLead'
@@ -31,7 +32,8 @@ const PROCESO = [
 /** El paso que va resaltado en coral (02 · Buscamos y evaluamos). */
 const PASO_DESTACADO = 1
 
-const AREAS = Array.from({ length: CIFRAS.areas }, (_, i) => ({ nameKey: `home_area_${i + 1}`, tagKey: `home_area_${i + 1}_tag` }))
+/** Los nombres salen del catálogo único (el mismo de /servicios); la home solo añade la línea de cada área. */
+const AREAS = CATALOGO_AREAS.map(a => ({ nameKey: `serv_${a.id}`, tagKey: `home_area_${a.id}_tag` }))
 
 /* Videos servidos desde public/videos/ (antes Cloudinary, cuenta deshabilitada) */
 const VIDEOS_TESTIMONIO = [

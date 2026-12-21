@@ -473,7 +473,6 @@ const T: Record<string, Record<string, string>> = {
   form_presupuesto: { es: 'Presupuesto mensual', en: 'Monthly budget' },
   form_presupuesto_ph: { es: 'Seleccionar…', en: 'Select…' },
   form_presupuesto_hint: { es: 'El servicio empieza en 1.300 €/mes', en: 'The service starts at €1,300/month' },
-  form_presupuesto_1: { es: 'Menos de 1.300 €', en: 'Under €1,300' },
   form_presupuesto_2: { es: '1.300 – 2.000 €', en: '€1,300 – 2,000' },
   form_presupuesto_3: { es: 'Más de 2.000 €', en: 'Over €2,000' },
   contacto_whatsapp: { es: 'WhatsApp', en: 'WhatsApp' },

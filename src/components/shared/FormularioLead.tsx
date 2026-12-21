@@ -24,8 +24,8 @@ const PERFILES: { valor: string; clave: string }[] = [
   { valor: 'Otro', clave: 'home_form_otro' },
 ]
 
+// Solo tramos desde 1.300 €. `menos_1200` sigue en budget.ts para leads antiguos, no se ofrece.
 const PRESUPUESTOS = [
-  { valor: 'menos_1200', clave: 'form_presupuesto_1' },
   { valor: '1200_2000', clave: 'form_presupuesto_2' },
   { valor: 'mas_2000', clave: 'form_presupuesto_3' },
 ]

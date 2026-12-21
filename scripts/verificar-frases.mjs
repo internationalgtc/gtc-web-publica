@@ -101,6 +101,9 @@ export function buscar(texto, listas = LISTAS) {
 
 // --- Extracción de texto visible de un HTML --------------------------------------
 const TAG = /<\/?[a-zA-Z][^\s>/]*(?:"[^"]*"|'[^']*'|[^>"'])*>/g
+export const TIPO_BLOQUE = 'texto (bloque)'
+// Etiquetas que no cortan una frase al leerla (el navegador las pega al texto vecino).
+const ETIQUETA_EN_LINEA = /^<\/?(?:a|abbr|b|bdi|bdo|cite|code|data|dfn|em|i|kbd|mark|q|s|samp|small|span|strong|sub|sup|time|u|var|wbr|font|del|ins)(?![\w-])/i
 const ATRIBUTO = /(?<![\w-])(alt|aria-label|title|placeholder)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi
 const ATRIBUTO_META = (nombre, etiqueta) => new RegExp(`(?<![\\w-])${nombre}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i').exec(etiqueta)
 // Claves del JSON-LD que son identificadores o direcciones, no texto.
@@ -118,7 +121,7 @@ function recorrerJsonLd(valor, ruta, salida, clave = '') {
 /** Devuelve los textos visibles de un HTML: [{ tipo, texto }]. Lanza si un JSON-LD no es JSON. */
 export function textosDeHtml(html, etiqueta = 'html') {
   const out = []
-  let resto = html.replace(/<!--[\s\S]*?-->/g, ' ')
+  let resto = html.replace(/<!--[\s\S]*?-->/g, '')
 
   // JSON-LD
   resto = resto.replace(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi, (_, cuerpo) => {
@@ -147,9 +150,19 @@ export function textosDeHtml(html, etiqueta = 'html') {
     }
     for (const m of et.matchAll(ATRIBUTO)) out.push({ tipo: `atributo ${m[1].toLowerCase()}`, texto: limpiar(m[2] ?? m[3] ?? '') })
   }
+  // Dos lecturas del mismo HTML, porque cada una tiene un punto ciego que cubre la otra:
+  //  - nodo a nodo (cada etiqueta corta): ve «Solicitar talento» aunque un <span class="block">
+  //    vecino quede pegado al texto («talentoCompletar»), pero no ve una frase partida por etiquetas;
+  //  - por bloque (las etiquetas en línea no cortan): une «<span>puentes</span> <span>entre</span>
+  //    <span>mercados</span>» o «tus <em>asistentes</em>», como lo lee una persona.
+  // Los hallazgos de las dos se reúnen en hallazgosDeTextos() sin contar dos veces el mismo.
   for (const nodo of resto.replace(TAG, '\n').split('\n')) {
     const t = limpiar(nodo)
     if (t) out.push({ tipo: 'texto', texto: t })
+  }
+  for (const nodo of resto.replace(TAG, (et) => (ETIQUETA_EN_LINEA.test(et) ? '' : '\n')).split('\n')) {
+    const t = limpiar(nodo)
+    if (t) out.push({ tipo: TIPO_BLOQUE, texto: t })
   }
   return out.filter((x) => x.texto)
 }
@@ -169,7 +182,9 @@ export function textosDeFuente(fuente) {
     if (/^[\w./-]+\.(?:webp|png|jpe?g|svg|mp4|ts|tsx)$/i.test(cuerpo)) continue // nombres de archivo
     out.push({ tipo: 'texto de fuente', texto: cuerpo })
   }
-  for (const m of limpio.matchAll(/(?<![=-])>([^<>{}]+)</g)) {
+  // Texto suelto de JSX: las etiquetas en línea no cortan la frase («tus <b>asistentes</b>»).
+  const jsx = limpio.replace(/<\/?(?:a|b|em|i|span|strong|small|mark)(?![\w-])[^<>]*>/gi, '')
+  for (const m of jsx.matchAll(/(?<![=-])>([^<>{}]+)</g)) {
     if (!/;|=>|&&|\)\s*:|\?\s*\(/.test(m[1])) out.push({ tipo: 'texto de fuente', texto: m[1].trim() })
   }
   return out.filter((x) => x.texto)
@@ -179,15 +194,42 @@ export function textosDeFuente(fuente) {
 const esExcepcion = (donde, texto, hallazgo) =>
   EXCEPCIONES.find((e) => e.donde === donde && e.hallazgo === hallazgo && normalizar(texto).includes(normalizar(e.fragmento)))
 
+/**
+ * Hallazgos de una lista de textos [{ tipo, texto }]. Los textos de tipo TIPO_BLOQUE (la lectura
+ * por bloque) solo aportan lo que la lectura nodo a nodo no vio: por cada frase, cuántas veces
+ * aparece en bloques menos cuántas en nodos; el resto ya está contado.
+ */
+export function hallazgosDeTextos(textos, listas = LISTAS) {
+  const hallazgos = []
+  const enNodos = new Map()
+  for (const { tipo, texto, donde: sub } of textos) {
+    if (tipo === TIPO_BLOQUE) continue
+    for (const h of buscar(texto, listas)) {
+      enNodos.set(h.hallazgo, (enNodos.get(h.hallazgo) ?? 0) + 1)
+      hallazgos.push({ ...h, tipo, texto, sub })
+    }
+  }
+  const enBloques = new Map()
+  for (const { tipo, texto } of textos) {
+    if (tipo !== TIPO_BLOQUE) continue
+    for (const h of buscar(texto, listas)) {
+      const visto = (enBloques.get(h.hallazgo) ?? 0) + 1
+      enBloques.set(h.hallazgo, visto)
+      if (visto > (enNodos.get(h.hallazgo) ?? 0)) hallazgos.push({ ...h, tipo: 'texto partido por etiquetas', texto })
+    }
+  }
+  return hallazgos
+}
+
+const recortar = (t) => (t.length > 110 ? `${t.slice(0, 107)}...` : t)
+
 function revisar(textos, donde, listas = LISTAS) {
   const hallazgos = []
   const usadas = new Set()
-  for (const { tipo, texto, donde: sub } of textos) {
-    for (const h of buscar(texto, listas)) {
-      const ex = esExcepcion(donde, texto, h.hallazgo)
-      if (ex) { usadas.add(ex); continue }
-      hallazgos.push({ ...h, donde, tipo, contexto: texto.length > 110 ? `${texto.slice(0, 107)}...` : texto, sub })
-    }
+  for (const h of hallazgosDeTextos(textos, listas)) {
+    const ex = esExcepcion(donde, h.texto, h.hallazgo)
+    if (ex) { usadas.add(ex); continue }
+    hallazgos.push({ lista: h.lista, hallazgo: h.hallazgo, donde, tipo: h.tipo, contexto: recortar(h.texto), sub: h.sub })
   }
   return { hallazgos, usadas }
 }
@@ -214,7 +256,7 @@ function probar() {
     <img src="/img/3d/garantia.webp" alt="Sello de garantía" aria-label="Tus asistentes">
     <p>Un contrato mensual y <em>shortlist</em> de candidatos.</p></section></body></html>`
   const visibles = textosDeHtml(html, 'prueba')
-  const encontrados = visibles.flatMap((v) => buscar(v.texto).map((h) => `${v.tipo}:${h.hallazgo}`)).sort()
+  const encontrados = hallazgosDeTextos(visibles).map((h) => `${h.tipo}:${h.hallazgo}`).sort()
   const esperados = [
     'title:garantias',
     'meta description:garantizada',
@@ -226,6 +268,26 @@ function probar() {
     'texto:shortlist',
   ].sort()
   if (JSON.stringify(encontrados) !== JSON.stringify(esperados)) fallos.push(`la extracción no coincide:\n  hallado:   ${encontrados.join(' | ')}\n  esperado:  ${esperados.join(' | ')}`)
+
+  // Frases partidas por etiquetas en línea: se leen de corrido (caso del H1 de /nosotros).
+  const partidas = [
+    ['<h1><span class="x">Construimos</span> <span class="x">puentes</span> <span><span>entre</span></span> <em>mercados</em> y talento</h1>', 'puentes entre mercados'],
+    ['<p>tus <em>asistentes</em></p>', 'tus asistentes'],
+    ['<p>Solicitar <strong>talento</strong> ya</p>', 'solicitar talento'],
+    ['<p>flujo<span> </span>de <a href="/x">talento</a></p>', 'flujo de talento'],
+    ['<button>Un <i>talento</i> perfecto y el <b>talento</b> <u>perfecto</u></button>', 'talento perfecto'],
+    ['<p>Reemplazo <span>garanti</span><span>zado</span></p>', 'garantizado'],
+    ['<button><span class="block">Solicitar talento</span><span class="block">Completar la solicitud</span></button>', 'solicitar talento'],
+  ]
+  for (const [h, esperado] of partidas) {
+    const hallazgos = hallazgosDeTextos(textosDeHtml(h, 'prueba')).map((x) => x.hallazgo)
+    if (!hallazgos.includes(esperado)) fallos.push(`frase partida por etiquetas en línea no detectada: «${esperado}» en ${h}`)
+  }
+  // Y dos bloques distintos no se pegan entre sí (cada uno es otra línea para quien lee).
+  const separados = hallazgosDeTextos(textosDeHtml('<p>tus</p><p>asistentes</p><div>solicitar</div><li>talento</li>', 'prueba'))
+  if (separados.length) fallos.push(`dos bloques distintos se leyeron como una frase: ${separados.map((x) => x.hallazgo).join(', ')}`)
+  const jsxPartido = textosDeFuente('const A = () => <p>Solicita <b>talento</b> perfecto, tus <em>asistentes</em></p>').flatMap((v) => buscar(v.texto).map((x) => x.hallazgo))
+  if (!jsxPartido.includes('tus asistentes')) fallos.push('texto JSX partido por etiquetas en línea no detectado: «tus asistentes»')
 
   // Una excepción solo tapa su fragmento exacto en su sitio.
   const antes = EXCEPCIONES.length
@@ -241,7 +303,7 @@ function probar() {
     for (const f of fallos) console.error(`   - ${f}`)
     process.exit(1)
   }
-  console.log(`✅ verificar-frases --probar OK — ${debeFallar.length} casos fallan, ${debePasar.length} pasan, la extracción distingue texto de identificadores y las excepciones son exactas`)
+  console.log(`✅ verificar-frases --probar OK — ${debeFallar.length} casos fallan, ${debePasar.length} pasan, ${partidas.length} frases partidas por etiquetas en línea se detectan, la extracción distingue texto de identificadores y las excepciones son exactas`)
 }
 
 // --- Principal ----------------------------------------------------------------------
@@ -288,7 +350,7 @@ function principal() {
   const todos = []
   const usadas = new Set()
   for (const c of conjuntos) {
-    const r = inventario ? { hallazgos: c.textos.flatMap(({ tipo, texto }) => buscar(texto, listas).map((h) => ({ ...h, donde: c.donde, tipo, contexto: texto.length > 110 ? `${texto.slice(0, 107)}...` : texto }))), usadas: new Set() } : revisar(c.textos, c.donde, listas)
+    const r = inventario ? { hallazgos: c.textos.filter((x) => x.tipo !== TIPO_BLOQUE).flatMap(({ tipo, texto }) => buscar(texto, listas).map((h) => ({ ...h, donde: c.donde, tipo, contexto: recortar(texto) }))), usadas: new Set() } : revisar(c.textos, c.donde, listas)
     todos.push(...r.hallazgos)
     r.usadas.forEach((u) => usadas.add(u))
   }

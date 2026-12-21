@@ -1,0 +1,67 @@
+diff --git a/src/components/ChatWidget.tsx b/src/components/ChatWidget.tsx
+index 9c7ba43..5714d66 100644
+--- a/src/components/ChatWidget.tsx
++++ b/src/components/ChatWidget.tsx
+@@ -102,6 +102,7 @@ export default function ChatWidget() {
+       */}
+       {!sobreBarraMovil && (
+       <a
++        data-testid="chat-whatsapp"
+         href={WHATSAPP_LINK}
+         target="_blank"
+         rel="noopener noreferrer"
+@@ -116,6 +117,7 @@ export default function ChatWidget() {
+       )}
+ 
+       <button
++        data-testid="chat-ayuda"
+         onClick={isOpen ? () => setIsOpen(false) : open}
+         aria-label={lang === 'en' ? 'Open help' : 'Abrir ayuda'}
+         className={`fixed ${sobreBarraMovil ? 'bottom-[84px] lg:bottom-6' : 'bottom-6'} right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-coral text-white shadow-2xl transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-none`}
+diff --git a/src/components/shared/AvisoCookies.tsx b/src/components/shared/AvisoCookies.tsx
+index a737761..57fbf66 100644
+--- a/src/components/shared/AvisoCookies.tsx
++++ b/src/components/shared/AvisoCookies.tsx
+@@ -58,6 +58,7 @@ export function AvisoCookies() {
+ 
+   return (
+     <div
++      data-testid="cookies-banner"
+       role="dialog"
+       aria-live="polite"
+       aria-label={t('cookies_titulo')}
+@@ -73,10 +74,10 @@ export function AvisoCookies() {
+           </Link>
+         </p>
+         <div className="flex gap-3 flex-wrap">
+-          <button type="button" onClick={rechazar} className="ed-btn ed-btn-outline !py-3 !px-6">
++          <button data-testid="cookies-rechazar" type="button" onClick={rechazar} className="ed-btn ed-btn-outline !py-3 !px-6">
+             {t('cookies_rechazar')}
+           </button>
+-          <button type="button" onClick={aceptar} className="ed-btn ed-btn-primary !py-3 !px-6">
++          <button data-testid="cookies-aceptar" type="button" onClick={aceptar} className="ed-btn ed-btn-primary !py-3 !px-6">
+             {t('cookies_aceptar')}
+           </button>
+         </div>
+diff --git a/src/pages/Index.tsx b/src/pages/Index.tsx
+index 3e40778..939acac 100644
+--- a/src/pages/Index.tsx
++++ b/src/pages/Index.tsx
+@@ -226,7 +226,7 @@ function Encabezado() {
+ 
+         <Reveal delay={0.82} y={26}>
+           <div className="flex flex-col sm:flex-row gap-3.5 mt-8 lg:mt-[34px]">
+-            <a className="ed-pill ed-pill-navy" href="#contacto">
++            <a data-testid="hero-cta" className="ed-pill ed-pill-navy" href="#contacto">
+               {t('home_hero_cta_primary')} <ArrowRight className="w-[18px] h-[18px] arrow" aria-hidden="true" />
+             </a>
+             <Link className="ed-pill ed-pill-line" to="/diagnostico-delegar">
+@@ -237,7 +237,7 @@ function Encabezado() {
+ 
+         <Reveal delay={0.92} y={16} className="mt-10 lg:mt-auto lg:pt-10">
+           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3">
+-            <p className="ed-label text-ink-soft">{t('hero_precio')}</p>
++            <p data-testid="hero-precio" className="ed-label text-ink-soft">{t('hero_precio')}</p>
+             <span className="ed-serif-it text-[20px] lg:text-2xl text-navy whitespace-nowrap">{t('home_high_tech')}</span>
+           </div>
+         </Reveal>

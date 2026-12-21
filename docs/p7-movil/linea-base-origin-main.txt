@@ -1,0 +1,31 @@
+Estado «abierto»  (pantalla 390x844)
+  id                     top  bottom    left   right   ancho    alto  letra
+  hero-cta            626.44  678.94      20     370     350    52.5  15px
+  hero-precio         785.44  818.44      20     370     350      33  11px
+  hero-telefono       (no existe)
+  cookies-banner         656     844       0     390     390     188  16px
+  cookies-aceptar        784     824  167.97  286.88  118.91      40  12px
+  cookies-rechazar       784     824      24  155.97  131.97      40  12px
+  chat-whatsapp          700     756     310     366      56      56  16px
+  chat-ayuda             764     820     310     366      56      56  16px
+
+Estado «cerrado»  (pantalla 390x844)
+  id                     top  bottom    left   right   ancho    alto  letra
+  hero-cta            626.44  678.94      20     370     350    52.5  15px
+  hero-precio         785.44  818.44      20     370     350      33  11px
+  hero-telefono       (no existe)
+  cookies-banner      (no existe)
+  cookies-aceptar     (no existe)
+  cookies-rechazar    (no existe)
+  chat-whatsapp          700     756     310     366      56      56  16px
+  chat-ayuda             764     820     310     366      56      56  16px
+
+prueba-movil: 7 fallo(s)
+  - [abierto] hero-telefono: no existe en la página
+  - [abierto] hero-cta se solapa con cookies-banner: 8029 px²
+  - [abierto] hero-precio se solapa con cookies-banner: 11550 px²
+  - [abierto] hero-precio se solapa con chat-ayuda: 1848 px²
+  - [abierto] Aceptar y Rechazar difieren de ancho: 118.91 contra 131.97
+  - [cerrado] hero-telefono: no existe en la página
+  - [cerrado] hero-precio se solapa con chat-ayuda: 1848 px²
+EXIT 1

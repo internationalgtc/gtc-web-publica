@@ -1,0 +1,24 @@
+Estado «abierto»  (pantalla 390x844)
+  id                     top  bottom    left   right   ancho    alto  letra
+  hero-cta            554.88  607.38      20     370     350    52.5  15px
+  hero-precio         507.88  540.88      20     370     350      33  11px
+  hero-telefono           15      59     262     306      44      44  16px
+  cookies-banner       696.5     844       0     390     390   147.5  16px
+  cookies-aceptar        792     832     200     374     174      40  12px
+  cookies-rechazar       792     832      16     190     174      40  12px
+  chat-whatsapp          632     680     270     318      48      48  16px
+  chat-ayuda             632     680     326     374      48      48  16px
+
+Estado «cerrado»  (pantalla 390x844)
+  id                     top  bottom    left   right   ancho    alto  letra
+  hero-cta            554.88  607.38      20     370     350    52.5  15px
+  hero-precio         507.88  540.88      20     370     350      33  11px
+  hero-telefono           15      59     262     306      44      44  16px
+  cookies-banner      (no existe)
+  cookies-aceptar     (no existe)
+  cookies-rechazar    (no existe)
+  chat-whatsapp          780     828     270     318      48      48  16px
+  chat-ayuda             780     828     326     374      48      48  16px
+
+prueba-movil: OK (todas las condiciones se cumplen, aviso abierto y cerrado)
+salida: 0

@@ -8,6 +8,7 @@
     "preview": "vite preview",
     "build:sin-prerender": "PRERENDER=0 vite build",
     "deploy:prod": "PRERENDER=1 vercel build --prod --yes && node scripts/verificar-prerender.mjs && vercel deploy --prebuilt --prod --yes && node scripts/verificar-publicado.mjs",
+    "prueba:movil": "node scripts/prueba-movil.mjs",
     "verificar:vocabulario": "node scripts/verificar-vocabulario.mjs",
     "verificar:diagnostico": "node --experimental-strip-types --no-warnings scripts/verificar-diagnostico.mjs",
     "verificar:presupuesto": "node --experimental-strip-types --no-warnings scripts/verificar-presupuesto.mjs",

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Menu, X, ArrowRight, Globe } from 'lucide-react'
+import { Menu, X, ArrowRight, Globe, Phone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useT } from '@/hooks/useT'
 import logoDark from '@/assets/logos/logo-gtc-negro.png'
+import { TEL_LINK } from '@/data/contacto'
 
 const HOME_SECTIONS = [
   { key: 'nav_como_funciona', id: 'como-funciona' },
@@ -77,6 +78,15 @@ export function Header() {
           >
             {t('nav_cta_home')}
             <ArrowRight className="w-4 h-4 arrow" />
+          </a>
+
+          <a
+            href={TEL_LINK}
+            data-testid="hero-telefono"
+            aria-label={t('nav_llamar')}
+            className="md:hidden bg-coral text-navy rounded-full w-11 h-11 grid place-items-center"
+          >
+            <Phone className="w-5 h-5" aria-hidden="true" />
           </a>
 
           <button

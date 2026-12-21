@@ -64,12 +64,12 @@ export default function ChatWidget() {
 
         <div className="p-6">
           <p className="font-display text-[28px] leading-tight text-navy">
-            {lang === 'en' ? 'What profile does your company need?' : '¿Qué perfil necesita tu empresa?'}
+            {lang === 'en' ? 'What do you want to delegate?' : '¿Qué quieres delegar?'}
           </p>
           <p className="mt-3 font-body text-sm leading-relaxed text-dark-gray">
             {lang === 'en'
-              ? 'Complete the request and our team will contact you with the right remote talent.'
-              : 'Completa la solicitud y nuestro equipo te contactará con el talento remoto adecuado.'}
+              ? 'Complete the request and our team will contact you to define the service with you.'
+              : 'Completa la solicitud y nuestro equipo te contactará para definir el servicio contigo.'}
           </p>
 
           <div className="mt-6 grid gap-3">
@@ -80,7 +80,7 @@ export default function ChatWidget() {
               <BriefcaseBusiness className="h-5 w-5 flex-shrink-0 text-coral" />
               <span className="flex-1">
                 <span className="block font-label text-xs font-bold uppercase tracking-[.14em]">
-                  {lang === 'en' ? 'Request talent' : 'Solicitar talento'}
+                  {lang === 'en' ? 'Request the service' : 'Solicitar el servicio'}
                 </span>
                 <span className="mt-1 block font-body text-xs text-white/60">
                   {lang === 'en' ? 'Complete the company request' : 'Completar la solicitud de empresa'}

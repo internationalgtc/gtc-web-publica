@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { useT, useLang } from '@/hooks/useT'
-import { RESENAS_GOOGLE, RESUMEN_GOOGLE, URL_FICHA_GOOGLE } from '@/data/resenasGoogle'
+import { RESENAS_GOOGLE, RESUMEN_GOOGLE } from '@/data/resenasGoogle'
 import { direccion, filasOperativo, type TeamMember } from '@/data/equipo'
 import SEO from '@/components/shared/SEO'
 import { Reveal, RevealGroup, RevealItem, EASE } from '@/components/shared/EditorialReveal'
@@ -583,14 +583,7 @@ function Testimonios() {
                 <span className="ed-serif text-navy text-[24px] lg:text-[26px]">{principal.autor}</span>
                 <span className="ed-label text-ink-soft">{t('home_testi_verificada')}</span>
                 <span className="mt-4 text-[15px] text-ink-soft">
-                  <a
-                    href={URL_FICHA_GOOGLE}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-navy/25 underline-offset-4 transition-colors hover:text-navy hover:decoration-coral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
-                  >
-                    <strong className="ed-serif font-normal text-navy text-[22px]">{nota}</strong> · {RESUMEN_GOOGLE.total} {t('home_testi_google_line')}
-                  </a>
+                  <strong className="ed-serif font-normal text-navy text-[22px]">{nota}</strong> · {RESUMEN_GOOGLE.total} {t('home_testi_google_line')}
                 </span>
               </figcaption>
             </figure>

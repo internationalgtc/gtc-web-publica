@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="bg-navy-deep text-cream pt-20 overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-11 pb-[70px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr] gap-11 pb-[70px]">
           <div className="sm:col-span-2 md:col-span-1">
             <img src={logoWhite} alt="Global Talent Connections" className="h-[34px] w-auto mb-[22px]" loading="lazy" />
             <p className="ed-serif-it text-[22px] text-cream/85 max-w-[20ch] leading-snug">
@@ -24,13 +24,6 @@ export function Footer() {
               <li><Link className="text-cream/70 hover:text-coral transition-colors text-sm" to="/nosotros">{t('footer_sobre')}</Link></li>
               <li><Link className="text-cream/70 hover:text-coral transition-colors text-sm" to="/que-es-gtc">{t('que_es_label')}</Link></li>
               <li><Link className="text-cream/70 hover:text-coral transition-colors text-sm" to="/servicios">{t('servicios_label')}</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h5 className="ed-caps !text-[10px] text-cream/40 mb-5">{t('footer_recursos')}</h5>
-            <ul className="space-y-3">
-              <li><Link className="text-cream/70 hover:text-coral transition-colors text-sm" to="/blog">{t('blog_label')}</Link></li>
             </ul>
           </div>
 

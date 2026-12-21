@@ -33,6 +33,5 @@ ${datos.map(d => `- ${d}`).join('\n')}
 - [Nosotros](${BASE}/nosotros): equipo y sedes.
 - [¿Qué deberías delegar?](${BASE}/diagnostico-delegar): ${es('diag_seo_desc')}
 - [Contacto](${BASE}/contacto)
-- [Blog](${BASE}/blog)
 `
 }

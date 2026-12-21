@@ -7,7 +7,7 @@ import { FormularioLead } from '@/components/shared/FormularioLead'
 import { EASE, Reveal } from '@/components/shared/EditorialReveal'
 import { TELEFONO, TEL_LINK, WHATSAPP_LINK } from '@/data/contacto'
 import { trackContacto } from '@/lib/tracking'
-import { RESENAS_GOOGLE, RESUMEN_GOOGLE } from '@/data/resenasGoogle'
+import { RESENAS_GOOGLE, RESUMEN_GOOGLE, URL_FICHA_GOOGLE } from '@/data/resenasGoogle'
 import { CIFRAS } from '@/data/cifras'
 import { t } from '@/lib/translations'
 import { PREGUNTAS_LANDING, esquemaPreguntas } from '@/data/preguntasFrecuentes'
@@ -44,10 +44,11 @@ const RESENAS = ['Sergio Varo', 'Ingrid De Cordido']
 
 // Mismas cifras que la home: salen de src/data/cifras.ts. Las reseñas, del
 // mismo resumen de Google que usa la home.
-const CIFRAS_ENCABEZADO = [
-  [CIFRAS.empresas.numero.es, CIFRAS.empresas.sustantivo.es],
-  [CIFRAS.profesionales.numero.es, CIFRAS.profesionales.sustantivo.es],
-  [`${RESUMEN_GOOGLE.rating.toFixed(1).replace('.', ',')} ★`, `${RESUMEN_GOOGLE.total} reseñas en Google`],
+// La de reseñas enlaza a la ficha pública de Google.
+const CIFRAS_ENCABEZADO: { v: string; l: string; href?: string }[] = [
+  { v: CIFRAS.empresas.numero.es, l: CIFRAS.empresas.sustantivo.es },
+  { v: CIFRAS.profesionales.numero.es, l: CIFRAS.profesionales.sustantivo.es },
+  { v: `${RESUMEN_GOOGLE.rating.toFixed(1).replace('.', ',')} ★`, l: `${RESUMEN_GOOGLE.total} reseñas en Google`, href: URL_FICHA_GOOGLE },
 ]
 
 /** Tamaño real de los objetos 3D (public/img/3d): reserva el lugar antes de cargar. */
@@ -276,12 +277,30 @@ function Encabezado() {
           </Reveal>
           <Reveal delay={0.7} y={20}>
             <div className="grid grid-cols-3 border-y border-navy/15">
-              {CIFRAS_ENCABEZADO.map(([v, l], i) => (
-                <div key={l} className={`py-3.5 lg:py-5 flex flex-col gap-1 min-w-0 ${i > 0 ? 'pl-3 sm:pl-5 border-l border-navy/15' : 'pr-2'}`}>
-                  <span className="ed-serif text-navy leading-[1.1] text-[clamp(18px,5.6vw,22px)] sm:text-[26px] lg:text-[30px]">{v}</span>
-                  <span className="text-[12px] sm:text-[13px] lg:text-sm leading-snug text-ink-soft">{l}</span>
-                </div>
-              ))}
+              {CIFRAS_ENCABEZADO.map(({ v, l, href }, i) => {
+                const cifra = (
+                  <>
+                    <span className="ed-serif text-navy leading-[1.1] text-[clamp(18px,5.6vw,22px)] sm:text-[26px] lg:text-[30px]">{v}</span>
+                    <span className={`text-[12px] sm:text-[13px] lg:text-sm leading-snug text-ink-soft ${href ? 'underline decoration-navy/25 underline-offset-4' : ''}`}>{l}</span>
+                  </>
+                )
+                const clases = `py-3.5 lg:py-5 flex flex-col gap-1 min-w-0 ${i > 0 ? 'pl-3 sm:pl-5 border-l border-navy/15' : 'pr-2'}`
+                return href ? (
+                  <a
+                    key={l}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${clases} transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy`}
+                  >
+                    {cifra}
+                  </a>
+                ) : (
+                  <div key={l} className={clases}>
+                    {cifra}
+                  </div>
+                )
+              })}
             </div>
           </Reveal>
         </div>

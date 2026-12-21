@@ -84,3 +84,10 @@ export const RESENAS_GOOGLE: ResenaLocal[] = [
 
 /** Lo que muestra el perfil: 5,0 sobre 7 opiniones (4-sep-2026). */
 export const RESUMEN_GOOGLE = { rating: 5.0, total: 7 }
+
+/** Identificador de la ficha de Global Talent Connections en Google Maps. */
+const PLACE_ID_GOOGLE = 'ChIJZR-nyJgOwoARUkVGDGJIOiY'
+
+/** Ficha pública del perfil en Google Maps (formato documentado de Maps URLs).
+ *  Es el destino de la frase «5,0 · 7 reseñas verificadas en Google». */
+export const URL_FICHA_GOOGLE = `https://www.google.com/maps/search/?api=1&query=Global%20Talent%20Connections&query_place_id=${PLACE_ID_GOOGLE}`

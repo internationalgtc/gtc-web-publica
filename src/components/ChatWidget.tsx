@@ -36,7 +36,7 @@ export default function ChatWidget() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="gtc-help-title"
-        className={`fixed z-[100] ${sobreBarraMovil ? 'bottom-[152px] lg:bottom-[84px]' : 'bottom-[84px]'} right-4 left-4 overflow-hidden rounded-2xl border border-navy/10 bg-cream shadow-2xl sm:left-auto sm:right-6 sm:w-[420px]
+        className={`fixed z-[100] ${sobreBarraMovil ? 'bottom-[calc(152px+var(--alto-aviso-cookies,0px))] lg:bottom-[calc(84px+var(--alto-aviso-cookies,0px))]' : 'bottom-[calc(84px+var(--alto-aviso-cookies,0px))]'} right-4 left-4 overflow-hidden rounded-2xl border border-navy/10 bg-cream shadow-2xl sm:left-auto sm:right-6 sm:w-[420px]
           transition-all duration-200 ease-out
           ${isOpen ? 'opacity-100 scale-100 pointer-events-auto' : 'opacity-0 scale-95 pointer-events-none'}`}
         style={{ transformOrigin: 'bottom right' }}
@@ -102,11 +102,12 @@ export default function ChatWidget() {
       */}
       {!sobreBarraMovil && (
       <a
+        data-testid="chat-whatsapp"
         href={WHATSAPP_LINK}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={lang === 'en' ? 'Message us on WhatsApp' : 'Escríbenos por WhatsApp'}
-        className={`fixed bottom-[88px] right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl transition-all duration-200 ease-out hover:scale-105 active:scale-95 focus:outline-none
+        className={`fixed max-sm:[html[data-aviso-cookies]_&]:hidden bottom-[calc(1rem+var(--alto-aviso-cookies,0px))] right-[72px] sm:bottom-[calc(88px+var(--alto-aviso-cookies,0px))] sm:right-6 z-50 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl transition-all duration-200 ease-out hover:scale-105 active:scale-95 focus:outline-none
           ${isOpen ? 'pointer-events-none scale-95 opacity-0' : 'pointer-events-auto scale-100 opacity-100'}`}
       >
         <svg className="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -116,9 +117,10 @@ export default function ChatWidget() {
       )}
 
       <button
+        data-testid="chat-ayuda"
         onClick={isOpen ? () => setIsOpen(false) : open}
         aria-label={lang === 'en' ? 'Open help' : 'Abrir ayuda'}
-        className={`fixed ${sobreBarraMovil ? 'bottom-[84px] lg:bottom-6' : 'bottom-6'} right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-coral text-white shadow-2xl transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-none`}
+        className={`fixed max-sm:[html[data-aviso-cookies]_&]:hidden ${sobreBarraMovil ? 'bottom-[calc(84px+var(--alto-aviso-cookies,0px))] lg:bottom-[calc(1.5rem+var(--alto-aviso-cookies,0px))]' : 'bottom-[calc(1rem+var(--alto-aviso-cookies,0px))] sm:bottom-[calc(1.5rem+var(--alto-aviso-cookies,0px))]'} right-4 sm:right-6 z-50 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-coral text-white shadow-2xl transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-none`}
       >
         {isOpen ? (
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

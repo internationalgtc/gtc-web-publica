@@ -356,6 +356,7 @@ const T: Record<string, Record<string, string>> = {
   home_preguntas_h2_a: { es: 'Antes de', en: 'Before you' },
   home_preguntas_h2_b: { es: 'empezar.', en: 'start.' },
   nav_cta_home: { es: 'Solicitar servicio', en: 'Request service' },
+  nav_llamar: { es: 'Llamar a Global Talent Connections', en: 'Call Global Talent Connections' },
 
   // ── PRIVACIDAD ──
   privacidad_label: { es: 'Legal', en: 'Legal' },

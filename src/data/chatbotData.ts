@@ -18,7 +18,7 @@ export const conversationFlow: ConversationFlow = {
     ],
   },
   empresa: {
-    message: "¡Excelente! Ayudamos a empresas a encontrar el talento perfecto.\n\n🎯 Nuestro proceso incluye:\n• Análisis de tus retos, cultura y metas\n• Búsqueda mundial de talento\n• Pruebas técnicas y psicológicas\n• Selección final y apoyo en negociación\n\n¿Qué tipo de asistente necesitas?",
+    message: "¡Excelente! Prestamos un servicio de soporte remoto gestionado para empresas.\n\n🎯 Así empieza:\n• Definimos contigo qué se delega y qué se mide cada semana\n• Entrevistamos y probamos a cada persona con trabajos del tipo que hará para ti\n• Te presentamos a quien prestará el servicio, con su evaluación\n• Tú das el visto bueno y arrancamos\n\n¿Qué tipo de asistente necesitas?",
     options: [
       { id: "admin", icon: "📋", label: "Asistente Administrativo", action: "detalle_admin" },
       { id: "marketing", icon: "📱", label: "Marketing Digital", action: "detalle_marketing" },
@@ -64,7 +64,7 @@ export const conversationFlow: ConversationFlow = {
     ],
   },
   proceso: {
-    message: "📌 Cómo arranca el servicio:\n\n1️⃣ Profundizamos en tu realidad: retos, cultura y metas\n\n2️⃣ Búsqueda de talento a nivel mundial y valoración ágil\n\n3️⃣ Pruebas técnicas, entrevistas psicológicas y encaje cultural\n\n4️⃣ Selección final de candidatos destacados y apoyo en negociación\n\n¿Listo para empezar?",
+    message: "📌 Cómo arranca el servicio:\n\n1️⃣ Definimos el servicio: qué se delega, con qué herramientas y qué se mide cada semana\n\n2️⃣ Entrevistamos y probamos a cada persona con trabajos del tipo que hará para ti\n\n3️⃣ Te presentamos a quien prestará el servicio, con su evaluación, y tú das el visto bueno\n\n4️⃣ Medimos cada semana y tu responsable de servicio resuelve cualquier incidencia\n\n¿Listo para empezar?",
     options: [
       { id: "contactar", icon: "🚀", label: "¡Sí, quiero empezar!", action: "contactar_empresa" },
       { id: "volver", icon: "🔙", label: "Volver al inicio", action: "initial" },
@@ -144,7 +144,7 @@ export const conversationFlowEN: ConversationFlow = {
     ],
   },
   empresa: {
-    message: "Excellent! We help companies find the perfect talent.\n\n🎯 Our process includes:\n• Analysis of your challenges, culture and goals\n• Worldwide talent search\n• Technical and psychological assessments\n• Final selection and negotiation support\n\nWhat type of assistant do you need?",
+    message: "Excellent! We provide a managed remote support service for companies.\n\n🎯 How it starts:\n• We define with you what is delegated and what gets measured every week\n• We interview and test each person with work like the work they will do for you\n• We introduce who will deliver the service, with their assessment\n• You give the go-ahead and we start\n\nWhat type of assistant do you need?",
     options: [
       { id: "admin", icon: "📋", label: "Administrative Assistant", action: "detalle_admin" },
       { id: "marketing", icon: "📱", label: "Digital Marketing", action: "detalle_marketing" },
@@ -190,7 +190,7 @@ export const conversationFlowEN: ConversationFlow = {
     ],
   },
   proceso: {
-    message: "📌 How the service starts:\n\n1️⃣ We dive deep into your reality: challenges, culture and goals\n\n2️⃣ Global talent search and agile assessment\n\n3️⃣ Technical tests, psychological interviews and cultural fit\n\n4️⃣ Final candidate selection and negotiation support\n\nReady to get started?",
+    message: "📌 How the service starts:\n\n1️⃣ We define the service: what is delegated, with which tools and what gets measured every week\n\n2️⃣ We interview and test each person with work like the work they will do for you\n\n3️⃣ We introduce who will deliver the service, with their assessment, and you give the go-ahead\n\n4️⃣ We measure every week and your service manager sorts out any issue\n\nReady to get started?",
     options: [
       { id: "contactar", icon: "🚀", label: "Yes, let's start!", action: "contactar_empresa" },
       { id: "volver", icon: "🔙", label: "Back to start", action: "initial" },

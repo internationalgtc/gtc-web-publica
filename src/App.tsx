@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, type ComponentType } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { captureUTMs } from '@/lib/utm'
 import { captureCountry } from '@/lib/geo'
@@ -13,8 +13,17 @@ import HomePage from '@/pages/Index'
 const Nosotros = lazy(() => import('@/pages/Nosotros'))
 const Contacto = lazy(() => import('@/pages/Contacto'))
 const Servicios = lazy(() => import('@/pages/Servicios'))
-const Blog = lazy(() => import('@/pages/Blog'))
-const BlogPost = lazy(() => import('@/pages/BlogPost'))
+// El Blog y el artículo usan react-query: su proveedor se descarga con ellos y
+// en paralelo con la página, no en la carga inicial de la portada.
+function conConsultas(cargar: () => Promise<{ default: ComponentType }>) {
+  return lazy(async () => {
+    const [pagina, { ProveedorConsultas }] = await Promise.all([cargar(), import('@/lib/consultas')])
+    const Pagina = pagina.default
+    return { default: () => <ProveedorConsultas><Pagina /></ProveedorConsultas> }
+  })
+}
+const Blog = conConsultas(() => import('@/pages/Blog'))
+const BlogPost = conConsultas(() => import('@/pages/BlogPost'))
 const PoliticaPrivacidad = lazy(() => import('@/pages/PoliticaPrivacidad'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 const AsistenteVirtual = lazy(() => import('@/pages/AsistenteVirtual'))

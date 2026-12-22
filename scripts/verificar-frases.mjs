@@ -24,6 +24,7 @@
 // No va en `npm test`: necesita un dist compilado con PRERENDER=1.
 import fs from 'fs'
 import path from 'path'
+import { fileURLToPath } from 'url'
 
 // --- Listas cerradas (sin tildes, en minúsculas, con límites de palabra) -----------
 // Se aplican sobre el texto normalizado (minúsculas y sin tildes), así que
@@ -375,4 +376,7 @@ function principal() {
   console.log(`✅ frases OK — ${RUTAS.length} rutas, spa.html, 404.html, llms.txt, JSON-LD y ${FUENTES_CHAT.length} fuentes del chat sin ninguna de las 4 listas cerradas (${EXCEPCIONES.length} excepciones)`)
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) principal()
+// Se compara la ruta real de los dos lados: llamado por un enlace simbólico (~/GTC → ~/datos/GTC)
+// la ruta sin resolver no coincide y el verificador salía 0 sin revisar nada.
+const rutaReal = (p) => { try { return fs.realpathSync(p) } catch { return path.resolve(p) } }
+if (process.argv[1] && rutaReal(process.argv[1]) === rutaReal(fileURLToPath(import.meta.url))) principal()

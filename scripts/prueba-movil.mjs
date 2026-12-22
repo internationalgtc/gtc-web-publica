@@ -5,14 +5,14 @@
 // Uso:  node scripts/prueba-movil.mjs [dist] [--port 4174] [--json ARCHIVO]
 //                                     [--capturas CARPETA] [--css-extra "CSS"]
 //
-// - Sirve `dist` con `vite preview`, abre la portada a 390x844 (móvil) con un Chrome
-//   nuevo y almacenamiento limpio, y mide con getBoundingClientRect los elementos
-//   marcados con data-testid.
+// - Sirve `dist` con `vite preview`, abre la portada en tres móviles (360x740, 375x667
+//   y 390x844), cada uno con un Chrome nuevo y almacenamiento limpio, y mide con
+//   getBoundingClientRect los elementos marcados con data-testid.
 // - Dos estados: «abierto» (aviso de cookies sin elegir) y «cerrado» (tras pulsar
 //   Rechazar, que no carga ninguna medición de terceros).
 // - Cada estado exige: hero-cta, hero-precio y hero-telefono (enlace tel:, en el hero
-//   o en la cabecera) existen una sola vez, se ven y están enteros dentro de
-//   390x844; su área de intersección con cookies-banner, chat-whatsapp y chat-ayuda
+//   o en la cabecera) existen una sola vez, se ven y están enteros dentro de la
+//   pantalla; su área de intersección con cookies-banner, chat-whatsapp y chat-ayuda
 //   es 0. Con el aviso abierto, cookies-aceptar y cookies-rechazar tienen el mismo
 //   ancho y alto (±2 px) y el mismo tamaño de letra calculado.
 // - Sale con 0 si todo se cumple y con 1 si algo falla (lista cada fallo).
@@ -27,9 +27,9 @@ import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer'
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const ANCHO = 390
-const ALTO = 844
-const VIEWPORT = { width: ANCHO, height: ALTO, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
+// Android común, iPhone SE/8 y iPhone 12-15. El alto es el área visible del navegador.
+const PANTALLAS = [{ ancho: 360, alto: 740 }, { ancho: 375, alto: 667 }, { ancho: 390, alto: 844 }]
+const nombre = p => `${p.ancho}x${p.alto}`
 const UA_MOVIL = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
 const TOLERANCIA_PX = 2
 const ESTABLE_MS = 600
@@ -133,9 +133,11 @@ function unico(medidas, id, fallos, estado) {
 
 const seVe = m => m.width > 0 && m.height > 0 && m.display !== 'none' && m.visibility === 'visible' && m.opacity > 0
 
-function evaluar(estado, medidas) {
+function evaluar(pantalla, estadoBase, medidas) {
+  const { ancho: ANCHO, alto: ALTO } = pantalla
+  const estado = `${nombre(pantalla)} ${estadoBase}`
   const fallos = []
-  const abierto = estado === 'abierto'
+  const abierto = estadoBase === 'abierto'
   const el = {}
   for (const id of IDS) {
     // El aviso solo existe en el estado abierto; en el cerrado no debe haber ninguno de sus tres elementos.
@@ -146,7 +148,9 @@ function evaluar(estado, medidas) {
     el[id] = unico(medidas, id, fallos, estado)
   }
 
-  for (const id of ['hero-cta', 'hero-precio', 'hero-telefono', 'chat-whatsapp', 'chat-ayuda', ...(abierto ? ['cookies-banner', 'cookies-aceptar', 'cookies-rechazar'] : [])]) {
+  // Con el aviso abierto, en móvil el chat flotante puede ocultarse hasta que se elige;
+  // si se ve, cuenta como obstáculo. Con el aviso cerrado tiene que verse.
+  for (const id of ['hero-cta', 'hero-precio', 'hero-telefono', ...(abierto ? ['cookies-banner', 'cookies-aceptar', 'cookies-rechazar'] : ['chat-whatsapp', 'chat-ayuda'])]) {
     const m = el[id]
     if (m && !seVe(m)) fallos.push(`[${estado}] ${id}: no se ve (ancho ${m.width}, alto ${m.height}, display ${m.display}, visibility ${m.visibility}, opacity ${m.opacity})`)
   }
@@ -166,7 +170,7 @@ function evaluar(estado, medidas) {
     if (m.left < 0 || m.right > ANCHO) fallos.push(`[${estado}] ${id}: se sale a los lados (left ${m.left}, right ${m.right}, ancho de pantalla ${ANCHO})`)
     for (const ob of OBSTACULOS) {
       const o = el[ob]
-      if (!o) continue
+      if (!o || !seVe(o)) continue
       const area = interseccion(m, o)
       if (area > 0) fallos.push(`[${estado}] ${id} se solapa con ${ob}: ${area} px²`)
     }
@@ -186,8 +190,8 @@ function evaluar(estado, medidas) {
 
 const redondear = n => Math.round(n * 100) / 100
 
-function tabla(estado, medidas) {
-  const filas = [`Estado «${estado}»  (pantalla ${ANCHO}x${ALTO})`, `  ${'id'.padEnd(18)}${'top'.padStart(8)}${'bottom'.padStart(8)}${'left'.padStart(8)}${'right'.padStart(8)}${'ancho'.padStart(8)}${'alto'.padStart(8)}  letra`]
+function tabla(pantalla, estado, medidas) {
+  const filas = [`Estado «${estado}»  (pantalla ${nombre(pantalla)})`, `  ${'id'.padEnd(18)}${'top'.padStart(8)}${'bottom'.padStart(8)}${'left'.padStart(8)}${'right'.padStart(8)}${'ancho'.padStart(8)}${'alto'.padStart(8)}  letra`]
   for (const id of IDS) {
     const lista = medidas[id]
     if (lista.length === 0) { filas.push(`  ${id.padEnd(18)}  (no existe)`); continue }
@@ -198,20 +202,20 @@ function tabla(estado, medidas) {
   return filas.join('\n')
 }
 
-async function correr(url, args) {
+async function correr(url, args, pantalla) {
   // Un Chrome nuevo: perfil temporal, sin almacenamiento ni cookies elegidas.
   const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] })
   try {
     const page = await browser.newPage()
     await page.setUserAgent(UA_MOVIL)
-    await page.setViewport(VIEWPORT)
+    await page.setViewport({ width: pantalla.ancho, height: pantalla.alto, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
     await page.goto(url, { waitUntil: 'load', timeout: 60000 })
     if (args.cssExtra) await page.addStyleTag({ content: args.cssExtra })
     const resultados = {}
     const capturar = async estado => {
       if (!args.capturas) return
       mkdirSync(args.capturas, { recursive: true })
-      await page.screenshot({ path: path.join(args.capturas, `${estado}.png`), clip: { x: 0, y: 0, width: ANCHO, height: ALTO } })
+      await page.screenshot({ path: path.join(args.capturas, `${nombre(pantalla)}-${estado}.png`), clip: { x: 0, y: 0, width: pantalla.ancho, height: pantalla.alto } })
     }
 
     resultados.abierto = await medirEstable(page)
@@ -239,33 +243,36 @@ async function main() {
     process.exit(2)
   }
   const { proc, url } = await levantarPreview(dist, args.port)
-  let resultados
+  const porPantalla = []
   try {
-    resultados = await correr(url, args)
+    for (const pantalla of PANTALLAS) porPantalla.push([pantalla, await correr(url, args, pantalla)])
   } finally {
     proc.kill()
   }
 
   const fallos = []
-  const informe = { dist, pantalla: `${ANCHO}x${ALTO}`, estados: {} }
-  for (const estado of ['abierto', 'cerrado']) {
-    const medidas = resultados[estado]
-    if (!medidas) {
-      fallos.push(`[${estado}] no se pudo comprobar: el aviso de cookies no tiene un botón Rechazar único para cerrarlo`)
-      continue
+  const informe = { dist, pantallas: PANTALLAS.map(nombre), estados: {} }
+  for (const [pantalla, resultados] of porPantalla) {
+    for (const estado of ['abierto', 'cerrado']) {
+      const medidas = resultados[estado]
+      const clave = `${nombre(pantalla)} ${estado}`
+      if (!medidas) {
+        fallos.push(`[${clave}] no se pudo comprobar: el aviso de cookies no tiene un botón Rechazar único para cerrarlo`)
+        continue
+      }
+      console.log(tabla(pantalla, estado, medidas))
+      const f = evaluar(pantalla, estado, medidas)
+      informe.estados[clave] = { medidas, fallos: f }
+      fallos.push(...f)
+      console.log('')
     }
-    console.log(tabla(estado, medidas))
-    const f = evaluar(estado, medidas)
-    informe.estados[estado] = { medidas, fallos: f }
-    fallos.push(...f)
-    console.log('')
   }
 
   if (args.json) {
     writeFileSync(args.json, JSON.stringify({ ...informe, fallos }, null, 2) + '\n')
   }
   if (fallos.length === 0) {
-    console.log('prueba-movil: OK (todas las condiciones se cumplen, aviso abierto y cerrado)')
+    console.log(`prueba-movil: OK (todas las condiciones se cumplen en ${PANTALLAS.map(nombre).join(', ')}, aviso abierto y cerrado)`)
     return
   }
   console.log(`prueba-movil: ${fallos.length} fallo(s)`)

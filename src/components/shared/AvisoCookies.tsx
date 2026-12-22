@@ -6,6 +6,9 @@ const CLAVE = 'gtc-cookies'
 export const EVENTO_ABRIR_AVISO_COOKIES = 'gtc:abrir-aviso-cookies'
 // Alto del aviso mientras está abierto: el chat flotante lo lee para subir por encima.
 const VAR_ALTO_AVISO = '--alto-aviso-cookies'
+// Marca en <html> mientras el aviso está abierto: en móvil el chat flotante se oculta
+// hasta que la persona elige, para no tapar el botón principal ni el precio.
+const ATRIBUTO_AVISO = 'data-aviso-cookies'
 
 type Eleccion = 'aceptadas' | 'rechazadas'
 
@@ -40,15 +43,23 @@ export function AvisoCookies() {
 
   useEffect(() => {
     const el = aviso.current
-    if (!visible || !el) return
     const raiz = document.documentElement
+    // El HTML prerenderizado ya trae la marca y el alto (se generó con el aviso abierto):
+    // si la persona ya eligió, se quitan al hidratar para que el chat vuelva a su sitio.
+    if (!visible || !el) {
+      raiz.style.removeProperty(VAR_ALTO_AVISO)
+      raiz.removeAttribute(ATRIBUTO_AVISO)
+      return
+    }
     const publicar = () => raiz.style.setProperty(VAR_ALTO_AVISO, `${el.offsetHeight}px`)
     publicar()
+    raiz.setAttribute(ATRIBUTO_AVISO, '')
     const observador = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(publicar)
     observador?.observe(el)
     return () => {
       observador?.disconnect()
       raiz.style.removeProperty(VAR_ALTO_AVISO)
+      raiz.removeAttribute(ATRIBUTO_AVISO)
     }
   }, [visible])
 
@@ -81,21 +92,21 @@ export function AvisoCookies() {
       role="dialog"
       aria-live="polite"
       aria-label={t('cookies_titulo')}
-      className="fixed inset-x-0 bottom-0 z-[60] bg-cream border-t border-[rgba(6,46,85,.16)] px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pt-5 sm:pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] lg:px-10"
+      className="fixed inset-x-0 bottom-0 z-[60] bg-cream border-t border-[rgba(6,46,85,.16)] px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pt-5 sm:pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] lg:px-10"
     >
-      <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row md:items-center gap-2.5 sm:gap-4 md:gap-8">
-        <p className="font-body text-[12.5px] leading-[1.45] sm:text-[14px] sm:leading-relaxed text-ink-soft md:flex-1">
+      <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row md:items-center gap-2 sm:gap-4 md:gap-8">
+        <p className="font-body text-[11.5px] leading-[1.35] sm:text-[14px] sm:leading-relaxed text-ink-soft md:flex-1">
           <span className="hidden sm:inline text-ink font-bold">{t('cookies_titulo')}. </span>
           {t('cookies_texto')}{' '}
           <Link to="/politica-de-privacidad" className="underline text-ink hover:text-coral">
             {t('cookies_mas_info')}
           </Link>
         </p>
-        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3 sm:flex-wrap">
-          <button data-testid="cookies-rechazar" type="button" onClick={rechazar} className="ed-btn ed-btn-outline justify-center !py-3 !px-4 sm:!px-6 sm:min-w-[9.5rem]">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3 sm:flex-wrap">
+          <button data-testid="cookies-rechazar" type="button" onClick={rechazar} className="ed-btn ed-btn-outline justify-center !py-2 sm:!py-3 !px-4 sm:!px-6 sm:min-w-[9.5rem]">
             {t('cookies_rechazar')}
           </button>
-          <button data-testid="cookies-aceptar" type="button" onClick={aceptar} className="ed-btn ed-btn-primary justify-center !py-3 !px-4 sm:!px-6 sm:min-w-[9.5rem]">
+          <button data-testid="cookies-aceptar" type="button" onClick={aceptar} className="ed-btn ed-btn-primary justify-center !py-2 sm:!py-3 !px-4 sm:!px-6 sm:min-w-[9.5rem]">
             {t('cookies_aceptar')}
           </button>
         </div>

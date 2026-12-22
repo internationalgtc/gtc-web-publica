@@ -177,7 +177,7 @@ function HeroTitle() {
     ...resto.map(w => ({ w, em: false })),
   ]
   return (
-    <h1 className="ed-serif font-[330] text-navy leading-none tracking-[-0.025em] text-[clamp(40px,10.6vw,60px)] sm:text-[clamp(56px,8.4vw,80px)] lg:text-[clamp(60px,6.8vw,98px)] mt-10 lg:mt-[52px] [text-wrap:balance]">
+    <h1 className="ed-serif font-[330] text-navy leading-none tracking-[-0.025em] text-[clamp(40px,10.6vw,60px)] sm:text-[clamp(56px,8.4vw,80px)] lg:text-[clamp(60px,6.8vw,98px)] mt-6 sm:mt-10 lg:mt-[52px] [text-wrap:balance]">
       {palabras.map((p, i) => (
         <Fragment key={i}>
           <span className={`inline-block overflow-hidden align-bottom pb-[0.1em] -mb-[0.1em] ${p.em ? 'pr-[0.06em]' : ''}`}>
@@ -204,9 +204,9 @@ function Encabezado() {
       <div className="absolute inset-0 ed-hero-velo-v" aria-hidden="true" />
       <div className="absolute inset-0 ed-hero-velo-h" aria-hidden="true" />
 
-      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:pr-[72px] lg:pl-[38%] xl:pl-[44.4%] pt-[94px] sm:pt-[120px] lg:pt-[130px] pb-8 sm:pb-10 lg:pb-12 flex flex-col lg:min-h-[880px]">
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:pr-[72px] lg:pl-[38%] xl:pl-[44.4%] pt-[84px] sm:pt-[120px] lg:pt-[130px] pb-8 sm:pb-10 lg:pb-12 flex flex-col lg:min-h-[880px]">
         <Reveal delay={0} y={0}>
-          <div className="ed-label flex flex-wrap items-center gap-x-7 gap-y-2 pb-3.5 border-b border-navy/15 text-ink-soft">
+          <div className="ed-label flex flex-wrap items-center gap-x-4 sm:gap-x-7 gap-y-1 sm:gap-y-2 pb-2.5 sm:pb-3.5 border-b border-navy/15 text-ink-soft">
             <span className="flex items-center gap-[9px]">
               <span className="w-[7px] h-[7px] rounded-full bg-[#2fae6b] motion-safe:animate-pulse" aria-hidden="true" />
               {t('home_meta_activos')}
@@ -220,14 +220,14 @@ function Encabezado() {
         <HeroTitle />
 
         <Reveal delay={0.7} y={26}>
-          <p className="mt-5 sm:mt-7 lg:mt-9 max-w-[31em] text-[15px] sm:text-[19px] lg:text-[20px] leading-[1.5] sm:leading-[1.55] text-ink-soft [text-wrap:pretty]">
+          <p className="mt-3 sm:mt-7 lg:mt-9 max-w-[31em] text-[14px] sm:text-[19px] lg:text-[20px] leading-[1.45] sm:leading-[1.55] text-ink-soft [text-wrap:pretty]">
             {t('home_hero_sub')}
           </p>
         </Reveal>
 
         <Reveal delay={0.82} y={26}>
-          <div className="mt-5 sm:mt-8 lg:mt-[34px]">
-            <p data-testid="hero-precio" className="ed-label text-ink-soft mb-3.5">{t('hero_precio')}</p>
+          <div className="mt-3 sm:mt-8 lg:mt-[34px]">
+            <p data-testid="hero-precio" className="ed-label text-ink-soft mb-2 sm:mb-3.5">{t('hero_precio')}</p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-3.5">
               <a data-testid="hero-cta" className="ed-pill ed-pill-navy" href="#contacto">
                 {t('home_hero_cta_primary')} <ArrowRight className="w-[18px] h-[18px] arrow" aria-hidden="true" />
